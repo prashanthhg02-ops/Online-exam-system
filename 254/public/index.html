@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Examly — Online Exams</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Examly home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>examly<span class="brand-period">.</span></span>
+        </a>
+        <p class="side-label">MENU</p>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+          <button class="nav-link" data-view="results"><span class="nav-icon">▤</span>My results</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <div class="help-icon">?</div>
+            <strong>Need a hand?</strong>
+            <p>We're here to help you with your exams.</p>
+            <a href="mailto:support@example.com">Get support <span>↗</span></a>
+          </div>
+          <div class="profile">
+            <div class="avatar" id="profile-avatar">S</div>
+            <div class="profile-copy"><strong id="profile-name">Student</strong><span>Student account</span></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Dashboard</strong></div>
+          <div class="topbar-right">
+            <span class="live-dot"></span><span class="system-status">All systems normal</span>
+            <button class="icon-button" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+          </div>
+        </header>
+
+        <section id="dashboard-view" class="view">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow" id="today-label">YOUR LEARNING SPACE</p>
+              <h1>Good to see you<span class="heading-dot">.</span></h1>
+              <p class="welcome-copy">Ready to put your knowledge to the test? Pick up where you left off.</p>
+            </div>
+            <div class="welcome-decoration" aria-hidden="true"><span>✳</span><i></i><b></b></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon violet">▤</span><span class="stat-trend">Available</span></div>
+              <div class="stat-value" id="stat-available">—</div>
+              <div class="stat-label">Exams to explore</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-trend">Your progress</span></div>
+              <div class="stat-value" id="stat-completed">—</div>
+              <div class="stat-label">Exams completed</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon amber">↗</span><span class="stat-trend">Keep it up</span></div>
+              <div class="stat-value"><span id="stat-average">—</span><small>%</small></div>
+              <div class="stat-label">Average score</div>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR NEXT CHALLENGE</p><h2>Available exams <span class="count-pill" id="exam-count">0</span></h2></div>
+            <span class="section-note"><span class="live-dot"></span>Updated just now</span>
+          </div>
+          <div id="exam-list" class="exam-grid" aria-live="polite"></div>
+          <div class="dashboard-footer"><span>Make progress, one question at a time.</span><span>EXAMLY <b>·</b> LEARN WITH CONFIDENCE</span></div>
+        </section>
+
+        <section id="results-view" class="view hidden">
+          <div class="page-heading"><p class="eyebrow">YOUR LEARNING JOURNEY</p><h1>My results<span class="heading-dot">.</span></h1><p class="welcome-copy">A record of the exams you’ve completed.</p></div>
+          <div class="results-panel">
+            <div class="results-panel-heading"><div><h2>Exam history</h2><p>Your submitted attempts and scores</p></div><span class="history-count" id="history-count">0 attempts</span></div>
+            <div id="history-list"></div>
+          </div>
+        </section>
+
+        <section id="exam-view" class="view hidden"></section>
+        <section id="result-view" class="view hidden"></section>
+      </main>
+    </div>
+
+    <dialog id="start-dialog" class="start-dialog">
+      <form method="dialog" id="start-form">
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+        <div class="dialog-mark">✳</div>
+        <p class="eyebrow">BEFORE YOU BEGIN</p>
+        <h2>Ready to take the exam?</h2>
+        <p class="dialog-copy" id="dialog-exam-details"></p>
+        <label for="student-name">Your name</label>
+        <input id="student-name" name="studentName" autocomplete="name" maxlength="100" placeholder="Enter your full name" required>
+        <p class="form-error" id="start-error" role="alert"></p>
+        <button class="primary-button dialog-submit" id="start-submit" value="start">Let’s begin <span>→</span></button>
+        <p class="dialog-footnote">Your answers are saved securely to this exam session.</p>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
